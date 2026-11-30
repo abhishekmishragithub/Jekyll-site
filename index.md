@@ -1,5 +1,5 @@
 ---
 layout: home
-seo_title: Abhishek Mishra | Developer Relations, Voice AI & Python
-social_description: Bengaluru-based developer relations engineer. Voice AI and Python projects, writing, community talks, and coffee.
+seo_title: Abhishek Mishra | Developer Experience & Relations
+social_description: Developer experience and developer relations. Voice AI and Python projects, technical writing, talks, and community work.
 ---

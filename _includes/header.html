@@ -13,17 +13,17 @@
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:site_name" content="{{ site.title | escape }}">
-  {% assign share_image = '/assets/portfolio/coffee-share-wide.jpg' | absolute_url %}
-  {% assign share_image_alt = 'Abhishek Mishra presses coffee with an AeroPress beside his name and the words Explore my work.' %}
+  {% assign share_image = '/assets/portfolio/coffee-share-devex.jpg' | absolute_url %}
+  {% assign share_image_alt = 'Abhishek Mishra presses coffee with an AeroPress beside his name, Developer Experience & Relations, and the words Explore my work.' %}
   <meta property="og:image" content="{{ share_image }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{{ share_image_alt }}">
+  <meta property="og:image:alt" content="{{ share_image_alt | escape }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ social_title | escape }}">
   <meta name="twitter:description" content="{{ social_description | escape }}">
   <meta name="twitter:image" content="{{ share_image }}">
-  <meta name="twitter:image:alt" content="{{ share_image_alt }}">
+  <meta name="twitter:image:alt" content="{{ share_image_alt | escape }}">
   <meta name="twitter:site" content="@stalwartcoder">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="{{ '/assets/portfolio/brick.svg' | relative_url }}" type="image/svg+xml">
