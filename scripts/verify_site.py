@@ -58,7 +58,7 @@ for path, page in pages.items():
         elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
             errors.append(f'{path.relative_to(root)}: missing fragment {link}')
 
-share_image = '/assets/portfolio/coffee-share-wide.jpg'
+share_image = '/assets/portfolio/coffee-share-devex.jpg'
 share_url = f'https://abhishekmishra.dev{base}{share_image}'
 for route in ('index.html', 'coffee/index.html'):
     page = pages.get(root / route)
@@ -74,6 +74,8 @@ if home:
         errors.append('Homepage title should be 50–60 characters')
     descriptions = home.metadata.get('description', [])
     social_descriptions = home.metadata.get('og:description', [])
+    if any('bengaluru' in text.lower() for text in [home.title, *descriptions, *social_descriptions]):
+        errors.append('Homepage metadata should omit location')
     if len(descriptions) != 1 or not 150 <= len(descriptions[0]) <= 160:
         errors.append('Homepage search description should be 150–160 characters')
     if (len(social_descriptions) != 1 or len(social_descriptions[0]) > 125

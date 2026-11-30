@@ -1,7 +1,7 @@
 # Site settings
 title: Abhishek Mishra # site title
 description: >- # site description
-  I’m Abhishek Mishra, a developer relations engineer in Bengaluru. Explore my voice AI and Python projects, developer talks, community work, and coffee.
+  I’m Abhishek Mishra. I work in developer experience and relations. Explore my voice AI and Python projects, technical writing, talks, and community work.
 lang: en-US # default lang
 timezone: Asia/Kolkata # set your timezone
 image: assets/img/avatar.png # This image used for Open Graph more info https://ogp.me/
