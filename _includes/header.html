@@ -1,22 +1,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  {% capture default_title %}{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}{% endcapture %}
+  <title>{{ page.seo_title | default: default_title | escape }}</title>
   {% assign description = page.description | default: site.description | strip_html | normalize_whitespace %}
+  {% assign social_description = page.social_description | default: description | strip_html | normalize_whitespace %}
+  {% assign social_title = page.seo_title | default: page.title | default: site.title %}
   <meta name="description" content="{{ description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
-  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:title" content="{{ social_title | escape }}">
+  <meta property="og:description" content="{{ social_description | escape }}">
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:site_name" content="{{ site.title | escape }}">
-  {% assign share_image = '/assets/portfolio/coffee-share.jpg' | absolute_url %}
-  {% assign share_image_alt = 'Illustration of Abhishek Mishra pressing coffee with an AeroPress.' %}
+  {% assign share_image = '/assets/portfolio/coffee-share-wide.jpg' | absolute_url %}
+  {% assign share_image_alt = 'Abhishek Mishra presses coffee with an AeroPress beside his name and the words Explore my work.' %}
   <meta property="og:image" content="{{ share_image }}">
-  <meta property="og:image:width" content="724">
-  <meta property="og:image:height" content="724">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ share_image_alt }}">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ social_title | escape }}">
+  <meta name="twitter:description" content="{{ social_description | escape }}">
   <meta name="twitter:image" content="{{ share_image }}">
   <meta name="twitter:image:alt" content="{{ share_image_alt }}">
   <meta name="twitter:site" content="@stalwartcoder">

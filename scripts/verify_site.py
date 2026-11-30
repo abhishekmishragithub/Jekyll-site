@@ -14,8 +14,8 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.path, self.links, self.ids, self.headings, self.canonicals = path, [], set(), 0, []
-        self.title, self.lang, self.description = False, False, False
-        self.share_images = {}
+        self.title, self.in_title, self.lang = '', False, False
+        self.metadata = {}
         self.feed(path.read_text())
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -23,20 +23,26 @@ class Page(HTMLParser):
             if a['id'] in self.ids: errors.append(f'{self.path}: duplicate id {a["id"]}')
             self.ids.add(a['id'])
         if tag == 'html': self.lang = bool(a.get('lang'))
-        if tag == 'title': self.title = True
+        if tag == 'title': self.in_title = True
         if tag == 'h1': self.headings += 1
-        if tag == 'meta' and a.get('name') == 'description': self.description = bool(a.get('content'))
-        share_key = a.get('property') or a.get('name')
-        if tag == 'meta' and share_key in ('og:image', 'twitter:image'):
-            self.share_images.setdefault(share_key, []).append(a.get('content'))
+        if tag == 'meta':
+            key = a.get('property') or a.get('name')
+            if key and a.get('content'):
+                self.metadata.setdefault(key, []).append(a['content'])
         if tag == 'link' and a.get('rel') == 'canonical': self.canonicals.append(a.get('href', ''))
         if tag in ('a', 'link') and a.get('href'): self.links.append(a['href'])
         if tag in ('img', 'script') and a.get('src'): self.links.append(a['src'])
         if tag == 'img' and 'alt' not in a: errors.append(f'{self.path}: image has no alt text')
 
+    def handle_data(self, data):
+        if self.in_title: self.title += data
+
+    def handle_endtag(self, tag):
+        if tag == 'title': self.in_title = False
+
 pages = {p.resolve(): Page(p) for p in root.rglob('*.html')}
 for path, page in pages.items():
-    if not (page.lang and page.title and page.description): errors.append(f'{path}: missing metadata')
+    if not (page.lang and page.title and page.metadata.get('description')): errors.append(f'{path}: missing metadata')
     if page.headings != 1: errors.append(f'{path}: expected one h1, got {page.headings}')
     if len(page.canonicals) != 1 or not page.canonicals[0].startswith('https://abhishekmishra.dev/'):
         errors.append(f'{path}: invalid canonical URL')
@@ -52,12 +58,27 @@ for path, page in pages.items():
         elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
             errors.append(f'{path.relative_to(root)}: missing fragment {link}')
 
-share_image = '/assets/portfolio/coffee-share.jpg'
+share_image = '/assets/portfolio/coffee-share-wide.jpg'
 share_url = f'https://abhishekmishra.dev{base}{share_image}'
 for route in ('index.html', 'coffee/index.html'):
     page = pages.get(root / route)
-    if page and page.share_images != {'og:image': [share_url], 'twitter:image': [share_url]}:
-        errors.append(f'{route}: expected both share tags to use {share_url}')
+    if page:
+        tags = {'og:image': share_url, 'twitter:image': share_url, 'og:image:width': '1200',
+                'og:image:height': '630', 'twitter:card': 'summary_large_image'}
+        for key, value in tags.items():
+            if page.metadata.get(key) != [value]:
+                errors.append(f'{route}: expected {key} to be {value}')
+home = pages.get(root / 'index.html')
+if home:
+    if not 50 <= len(home.title.strip()) <= 60:
+        errors.append('Homepage title should be 50–60 characters')
+    descriptions = home.metadata.get('description', [])
+    social_descriptions = home.metadata.get('og:description', [])
+    if len(descriptions) != 1 or not 150 <= len(descriptions[0]) <= 160:
+        errors.append('Homepage search description should be 150–160 characters')
+    if (len(social_descriptions) != 1 or len(social_descriptions[0]) > 125
+            or home.metadata.get('twitter:description') != social_descriptions):
+        errors.append('Homepage social descriptions should match and fit within 125 characters')
 if not (root / share_image.lstrip('/')).is_file():
     errors.append(f'Missing share image: {share_image}')
 
