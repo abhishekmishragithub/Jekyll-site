@@ -15,6 +15,7 @@ class Page(HTMLParser):
         super().__init__()
         self.path, self.links, self.ids, self.headings, self.canonicals = path, [], set(), 0, []
         self.title, self.lang, self.description = False, False, False
+        self.share_images = {}
         self.feed(path.read_text())
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -25,6 +26,9 @@ class Page(HTMLParser):
         if tag == 'title': self.title = True
         if tag == 'h1': self.headings += 1
         if tag == 'meta' and a.get('name') == 'description': self.description = bool(a.get('content'))
+        share_key = a.get('property') or a.get('name')
+        if tag == 'meta' and share_key in ('og:image', 'twitter:image'):
+            self.share_images.setdefault(share_key, []).append(a.get('content'))
         if tag == 'link' and a.get('rel') == 'canonical': self.canonicals.append(a.get('href', ''))
         if tag in ('a', 'link') and a.get('href'): self.links.append(a['href'])
         if tag in ('img', 'script') and a.get('src'): self.links.append(a['src'])
@@ -47,6 +51,15 @@ for path, page in pages.items():
         if not target.exists(): errors.append(f'{path.relative_to(root)}: missing {link}')
         elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
             errors.append(f'{path.relative_to(root)}: missing fragment {link}')
+
+share_image = '/assets/portfolio/coffee-share.jpg'
+share_url = f'https://abhishekmishra.dev{base}{share_image}'
+for route in ('index.html', 'coffee/index.html'):
+    page = pages.get(root / route)
+    if page and page.share_images != {'og:image': [share_url], 'twitter:image': [share_url]}:
+        errors.append(f'{route}: expected both share tags to use {share_url}')
+if not (root / share_image.lstrip('/')).is_file():
+    errors.append(f'Missing share image: {share_image}')
 
 expected = ['index.html', 'about/index.html', 'archive/index.html', 'resume/index.html',
             'coffee/index.html', '404.html',
