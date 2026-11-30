@@ -1021,7 +1021,22 @@ td {
 .bean-bench {padding-bottom: 2rem}
 .bean-bench h1 {margin-bottom: .5rem}
 .bean-bench > p, .sound-credits {color: var(--muted);font-size: .85rem}
-.bean-bench canvas {display:block;width:min(920px,calc(100vw - 40px));height:auto;position:relative;left:50%;transform:translateX(-50%);margin:1rem 0}
+.bench-stage {
+  position: relative;
+  left: 50%;
+  width: min(920px, calc(100vw - 40px));
+  transform: translateX(-50%);
+  margin: 1rem 0;
+}
+.bench-stage canvas { display: block; width: 100%; height: auto; }
+.bench-toast {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.bench-toast:not([hidden]) + canvas { visibility: hidden; }
 .bench-info {min-height:4rem;text-align:center}
 .bench-info p {font-size:.85rem;color:var(--muted)}
 .bench-controls,.scrub-controls {display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;justify-content:center}

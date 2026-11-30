@@ -48,7 +48,8 @@ for path, page in pages.items():
         elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
             errors.append(f'{path.relative_to(root)}: missing fragment {link}')
 
-expected = ['index.html', 'about/index.html', 'archive/index.html', 'resume/index.html', '404.html',
+expected = ['index.html', 'about/index.html', 'archive/index.html', 'resume/index.html',
+            'coffee/index.html', '404.html',
             'how-to-buy-health-insurance/index.html',
             'deploying-fastapi-python-application-with-yugabyteDB-to-heroku/index.html',
             'moving-a-python-application-to-a-distributed-database-in-three-easy-steps/index.html',

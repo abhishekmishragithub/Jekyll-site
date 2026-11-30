@@ -3,6 +3,7 @@ import { beansAt, beanCount, recipe } from "./physics.mjs";
 import { createCoffeeArt } from "./art.mjs";
 const action = document.querySelector("#action"),
   pause = document.querySelector("#pause");
+const toast = document.querySelector("#bench-toast");
 const canvas = document.querySelector("#bench"),
   c = canvas.getContext("2d");
 const art = createCoffeeArt(c),
@@ -36,6 +37,8 @@ let elapsed = 0,
   running = false,
   lastStage = "";
 function draw() {
+  const finished = elapsed >= DURATION;
+  toast.hidden = !finished;
   const s = sceneAt(elapsed);
   const t = s.t;
   const batch = beansAt(s);
@@ -104,11 +107,13 @@ function draw() {
   if (t >= 28.5 && t < 31.4) pourStream(s, "water", 268);
   if (t >= 50.5 && t < 53.85) pourStream(s, "coffee", 412);
   steam(s);
-  if (lastStage !== s.title) {
-    document.querySelector("#bench-title").textContent = s.title;
-    document.querySelector("#bench-note").textContent = s.note;
+  const title = finished ? "Coffee’s ready." : s.title;
+  const note = finished ? "Cheers." : s.note;
+  if (lastStage !== title) {
+    document.querySelector("#bench-title").textContent = title;
+    document.querySelector("#bench-note").textContent = note;
     canvas.setAttribute("aria-label", s.title + " " + s.note);
-    lastStage = s.title;
+    lastStage = title;
   }
   scrub.value = elapsed;
   document.querySelector("#progress").style.width =
@@ -205,6 +210,7 @@ function tick(now) {
 function start() {
   if (elapsed >= DURATION) elapsed = 0;
   running = true;
+  draw();
   last = performance.now();
   syncSound();
   update();
