@@ -17,7 +17,7 @@ layout: default
   <h2 id="work-title">Things I’ve worked on</h2>
   <div class="work-list">
     {% assign projects = site.data.work | where: 'kind', 'project' | where: 'featured', true %}
-    {% for item in projects %}<div class="work-item"><h3><a href="{{ item.url }}">{{ item.title }} <span class="external" aria-hidden="true">↗</span></a></h3><p>{{ item.description | escape }}</p></div>{% endfor %}
+    {% for item in projects %}<div class="work-item"><h3><a href="{{ item.url | relative_url }}">{{ item.title }} <span class="external" aria-hidden="true">{% if item.id == "overtone" %}→{% else %}↗{% endif %}</span></a></h3><p>{{ item.description | escape }}</p></div>{% endfor %}
   </div>
   <a class="more-link" href="{{ '/archive/' | relative_url }}?type=project">More on GitHub & elsewhere <span aria-hidden="true">→</span></a>
 </section>

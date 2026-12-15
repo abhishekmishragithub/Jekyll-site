@@ -1,0 +1,68 @@
+#overtone{font-size:15px;line-height:1.5;--rule:1px solid var(--line)}
+#overtone button,#overtone select,#overtone input{font:inherit;color:inherit}
+#overtone button{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;border:0;padding:0}
+#overtone button:disabled{opacity:.45}
+#overtone button:hover:not(:disabled){opacity:.72}
+#overtone button:focus-visible,#overtone select:focus-visible{outline:2px solid #6b49d4;outline-offset:2px}
+.ot-title,.ot-transport,.ot-options,.ot-status,.ot-tools{display:flex;align-items:center;gap:14px}
+.ot-title,.ot-status{justify-content:space-between}
+.ot-title span,.ot-status,.ot-credit,#behind label{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.ot-title i{padding:0 4px}
+#overtone h1,#overtone h2{margin:0;letter-spacing:-.045em;line-height:1.12}
+#overtone h1{font-size:clamp(36px,6vw,52px);font-weight:650}
+#overtone h2{font-size:23px}
+.ot-intro{margin:10px 0 24px;color:#484848;font-size:16px}
+.ot-stage{background:#110e21;color:white;border-radius:13px;overflow:hidden}
+#scene{display:block;width:100%;height:clamp(151px,30vw,265px);image-rendering:pixelated}
+#roster{display:grid;grid-template-columns:repeat(5,1fr);padding:0 2.5% 9px}
+#overtone #roster button{color:var(--role);font-size:13px;height:32px;font-weight:600;gap:4px}
+#roster button:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+#roster button[aria-pressed=true]{text-decoration:line-through;opacity:.5}
+.ot-transport{margin:17px 0;gap:13px}
+#overtone .ot-primary,#overtone #save{border-radius:24px;border:1px solid #ccc;height:42px;padding:0 18px;font-size:14px;font-weight:550;white-space:nowrap}
+#overtone .ot-primary{background:var(--ink);color:white;border:0;min-width:97px}
+#overtone .ot-primary span{font-size:12px}
+#overtone #rewind{font-size:23px;line-height:1;width:28px}
+.ot-transport time{font-size:13px;font-variant-numeric:tabular-nums}
+#seek{flex:1;min-width:25px;width:100%;margin:0;accent-color:#161616;cursor:pointer;height:26px}
+.ot-options{border-top:var(--rule);padding-top:17px;flex-wrap:wrap;gap:8px 13px}
+#overtone label{display:inline-flex;align-items:center;gap:7px;font-size:14px}
+#overtone [hidden]{display:none}
+#overtone select,#seconds{background:white;border:1px solid #ccc;border-radius:7px;padding:6px}
+#seconds{width:76px}
+.ot-switch{display:flex;align-items:center;gap:4px;margin-right:auto}
+#overtone .ot-switch button,#overtone .ot-tools button{padding:8px 12px;font-size:14px;border-radius:8px}
+#overtone .ot-switch button[aria-pressed=true]{background:#191919;color:white}
+.ot-status{min-height:49px;margin-top:3px;line-height:1.4}
+#overtone #fresh{white-space:nowrap;color:var(--ink);font-size:14px;padding:7px 0}
+.ot-patterns{margin-top:6px;border-top:var(--rule);padding:22px 0}
+.ot-patterns p,#behind p{margin:8px 0 14px;color:var(--muted);font-size:14px}
+#lanes>div{display:grid;grid-template-columns:67px repeat(16,1fr);gap:4px;align-items:center;padding:2px 0}
+#lanes span{font-size:13px;font-weight:500}
+#overtone #lanes button{height:31px;border-radius:4px;background:#f0f0f1;position:relative}
+#overtone #lanes button:nth-child(4n+2){background:#e5e5e5}
+#overtone #lanes button[aria-pressed=true]{background:var(--role);box-shadow:inset 0 0 0 1px #0002}
+#overtone #lanes button.playing:after{content:"";height:4px;width:4px;background:#141414;border-radius:50%}
+#lanes .muted{opacity:.45}
+.ot-tools{gap:6px;flex-wrap:wrap;margin-top:13px}
+#overtone .ot-tools button{border:var(--rule);font-size:13px}
+#reset{margin-left:auto}
+#behind{border-block:var(--rule);padding:18px 0}
+#behind summary{cursor:pointer;font-weight:550}
+#choices{background:#f5f5f5;padding:14px;border-radius:7px;font-size:13px;overflow:auto;line-height:1.7}
+.ot-credit a{text-decoration:underline}.ot-credit{margin:22px 0}
+@media(max-width:600px){
+.ot-intro{font-size:15px;margin-bottom:17px}.ot-title{gap:8px}.ot-title span{font-size:12px}
+#overtone #roster button{font-size:12px}#roster button:before{display:none}
+.ot-transport{gap:8px;flex-wrap:wrap;margin:13px 0}
+#overtone .ot-primary,#overtone #save{height:38px;padding:0 12px;font-size:13px;min-width:0}
+#overtone #rewind{width:20px}#save{margin-left:auto}
+#seek{order:5;flex:1 0 100%;height:18px}#elapsed:after{content:" /"}
+.ot-switch{justify-content:space-between;width:100%;gap:0}
+#overtone .ot-switch button{padding:7px 10px}
+.ot-options{padding-top:10px}
+#lanes>div{grid-template-columns:46px repeat(16,minmax(0,1fr));gap:2px}
+#lanes span{font-size:11px}#overtone #lanes button{height:32px;border-radius:3px}
+#overtone .ot-tools button{padding:7px;font-size:12px}.ot-tools{gap:4px}
+#choices{font-size:11px;padding:7px}
+}

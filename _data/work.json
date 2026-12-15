@@ -1,5 +1,15 @@
 [
   {
+    "id": "overtone",
+    "kind": "project",
+    "title": "Overtone",
+    "description": "I trained five tiny neural networks to play techno together. Play along, change the beat and download your mix.",
+    "url": "/overtone/",
+    "source": "Interactive",
+    "context": "Music · Web Audio",
+    "featured": true
+  },
+  {
     "id": "cookbook",
     "kind": "project",
     "title": "The voice AI cookbook",

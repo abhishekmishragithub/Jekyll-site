@@ -1,0 +1,48 @@
+---
+layout: default
+title: Overtone
+permalink: /overtone/
+overtone: true
+seo_title: Overtone · A tiny browser band by Abhishek Mishra
+description: Five neural networks play techno in your browser. Change the patterns, mute a musician and take home a stereo WAV of your mix.
+---
+<article id="overtone">
+  <div class="ot-title"><h1>Overtone</h1><span>150 BPM <i>·</i> F minor</span></div>
+  <p class="ot-intro">I trained five tiny neural networks to play techno together. The bassist is a frog.</p>
+  <noscript>Turn on JavaScript to play the band.</noscript>
+  <div class="ot-stage">
+    <canvas id="scene" aria-label="Kick, Pip, Moss, Luna and Echo playing under a pixel sunset"></canvas>
+    <div id="roster" aria-label="Mute or unmute a player"></div>
+  </div>
+  <div class="ot-transport">
+    <button id="play" class="ot-primary" type="button" disabled><span>▶</span> Play</button>
+    <button id="rewind" title="Back to the start" aria-label="Back to the start">↤</button>
+    <time id="elapsed">0:00</time>
+    <input id="seek" type="range" aria-label="Seek" min="0" max="60" step="0.01" value="0">
+    <time id="length">1:00</time>
+    <button id="save" disabled><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg> <span>Save WAV</span></button>
+  </div>
+  <div class="ot-options">
+    <div class="ot-switch" role="group" aria-label="Choose a sound">
+      <button aria-pressed="true" data-genre="techno">Techno</button><button aria-pressed="false" data-genre="garage">Garage</button><button aria-pressed="false" data-genre="house">House</button><button aria-pressed="false" data-genre="jazz">Jazz</button>
+    </div>
+    <label>Length <select id="duration"><option value="15">15 sec</option><option value="30">30 sec</option><option value="60" selected>1 min</option><option value="300">5 min</option><option value="1200">20 min</option><option value="custom">Custom</option></select></label>
+    <label id="custom" hidden><input aria-label="Length in seconds" type="number" id="seconds" value="60" min="1" max="1200" step="1"> sec</label>
+  </div>
+  <div class="ot-status"><span id="message" role="status" aria-live="polite">Loading the band…</span><button id="fresh">New take ↻</button></div>
+  <section class="ot-patterns">
+    <div class="ot-title"><h2>Play along</h2><span id="bar">Bar 1</span></div>
+    <p>Tap squares to loop your own beat. Tap a musician above to mute them.</p>
+    <div id="lanes"></div>
+    <div class="ot-tools"><button id="build">Build up</button><button id="drop">Drop the beat</button><button id="undo" disabled>Undo</button><button id="reset">Reset mix</button></div>
+  </section>
+  <details id="behind">
+    <summary>How do the five musicians make a decision?</summary>
+    <p>Each player uses its own small network to propose three patterns. A rule scores how they fit the other parts and recent bars. Sometimes the choices are identical. The arrangement decides the sections, and your edits take priority.</p>
+    <label>Inspect <select id="inspect"><option>Drums</option><option>Hats</option><option selected>Bass</option><option>Keys</option><option>Lead</option></select></label>
+    <pre id="choices"></pre>
+    <p>I trained the five networks on rhythm and melody examples generated in Python. They have 3,749 learned parameters combined. Your browser synthesizes the sound locally. This edition has no microphone or chat.</p>
+  </details>
+  <p class="ot-credit">Made by <a href="{{ '/' | relative_url }}">Abhishek Mishra</a> · <a href="{{ '/archive/' | relative_url }}?type=project">More projects →</a></p>
+</article>
+<script defer src="{{ '/assets/overtone/mix.js' | relative_url }}"></script>

@@ -15,6 +15,11 @@
   <meta property="og:site_name" content="{{ site.title | escape }}">
   {% assign share_image = '/assets/portfolio/coffee-share-devex.jpg' | absolute_url %}
   {% assign share_image_alt = 'Abhishek Mishra presses coffee with an AeroPress beside his name, Developer Experience & Relations, and the words Explore my work.' %}
+  {% if page.overtone %}
+  {% assign share_image = '/assets/overtone/cover.jpg' | absolute_url %}
+  {% assign share_image_alt = 'Overtone, a five-piece pixel band with a frog on bass.' %}
+  <link rel="stylesheet" href="{{ '/assets/overtone/mix.css' | relative_url }}">
+  {% endif %}
   <meta property="og:image" content="{{ share_image }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
