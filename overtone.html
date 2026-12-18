@@ -21,12 +21,13 @@ description: Five neural networks play techno in your browser. Say your name, he
         <li><strong>Keep your mix.</strong> Press Save WAV and wait for the file. On iPhone tap Download WAV or Share → Save to Files. Check Files → Downloads. The file starts at the beginning of the take and includes your processed voice.</li>
       </ol>
       <h3>Conduct the band</h3>
-      <p>Tap a musician to mute them. Tap again to bring them back. Tap squares to edit a repeating 16-step pattern. Try Build up or Drop the beat. Edits land on the next available bar. Undo reverses the last edit.</p>
-      <p>New take keeps the style and changes the music seed. Reset mix restores the opening. Both clear your voice. Use Remove to clear just the sample and its transition. For a hands-off set, choose 20 min and press Play.</p>
+      <p>Tap a musician to mute them. Tap again to bring them back. Tap squares to edit a repeating 16-step pattern. Build up starts a four-bar rise followed by an eight-bar drop. Drop the beat skips the rise. Watch the countdown. A cue is a change scheduled for the next bar the browser hasn’t prepared yet. At 150 BPM that usually takes up to about two seconds. The status tells you what’s actually playing. Undo reverses the last edit.</p>
+      <p>Each visit picks a new take. New take keeps the style and varies the opening. Rewind repeats your mix. Reset mix restores the current take without edits. Both clear your voice. Use Remove to clear just the sample and its transition. For a hands-off set, choose 20 min and press Play.</p>
+      <p>Type a cue and press Cue. Try “play some jazz”, “build for 4 bars”, “more bass”, “only drums for 2 bars”, “bring back the bass” or “make it darker”. Cues cover a small vocabulary of styles, instruments and effects. They cannot create arbitrary sounds. Press Play to hear edits made while stopped.</p>
       <h3>Where the sound comes from</h3>
       <div class="ot-flow"><span>Clock + your cues</span><b>→</b><span>Five players</span><b>→</b><span>16-step patterns</span><b>→</b><span>Synth + sample</span></div>
       <p>Each player proposes three parts for one bar. Code scores them and applies musical rules. The synth turns the chosen patterns into sound just ahead of playback. Open the inspector below the grid to see the choices.</p>
-      <p><strong>Voice drop is a sampler.</strong> It chops the sound you make. The button triggers the transition. This page doesn’t transcribe words or send audio to a server. Save before leaving the tab.</p>
+      <p><strong>Voice drop is a sampler.</strong> It chops the sound you make. The button triggers the transition. It never uploads your sample. To give a command, use the cue field or Talk in supported browsers. Speech recognition may send the command to a provider. You’ll see a notice before it starts. Save before leaving the tab.</p>
       <h3>On your phone</h3>
       <p>Live mic access needs a secure page and browser permission. If you see Add clip, record a short name in Voice Memos, share it to Files, then choose that file. If a clip fails to open, try a WAV or MP3. Use 15 seconds or more for voice. With less time left the transition starts at the beginning. A 20-minute WAV takes about 212 MB, so try a shorter mix if memory is tight.</p>
       <button id="close-help">Back to the band ↑</button>
@@ -53,7 +54,7 @@ description: Five neural networks play techno in your browser. Say your name, he
   </div>
   <section class="ot-voice" aria-label="Voice drop">
     <button id="voice" disabled><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="1" width="6" height="10" rx="3"/><path d="M2 8a6 6 0 0 0 12 0M8 14v3M5 17h6"/></svg><span>Voice drop</span></button>
-    <div class="ot-voice-info"><strong id="voice-title" role="status">Say your name. Hear it in the drop.</strong><span id="voice-note">2.4 s on mic · Stays on this device</span></div>
+    <div class="ot-voice-info"><strong id="voice-title" role="status">Record your name for the drop.</strong><span id="voice-note">2.4 s sample · No commands</span></div>
     <input type="file" hidden id="voice-file" accept="audio/*,.m4a,.mp3,.wav,.aac" aria-label="Choose a short voice recording">
     <button id="choose-file" hidden>Use a clip</button>
     <div id="voice-wave" aria-hidden="true"></div>
@@ -66,12 +67,22 @@ description: Five neural networks play techno in your browser. Say your name, he
     <label>Length <select id="duration"><option value="15">15 sec</option><option value="30">30 sec</option><option value="60" selected>1 min</option><option value="300">5 min</option><option value="1200">20 min</option><option value="custom">Custom</option></select></label>
     <label id="custom" hidden><input aria-label="Length in seconds" type="number" id="seconds" value="60" min="1" max="1200" step="1"> sec</label>
   </div>
+  <section class="ot-live" aria-label="Live controls">
+    <div class="ot-tools"><button id="build">Build up</button><button id="drop">Drop the beat</button><button id="undo" disabled>Undo</button><button id="reset">Reset mix</button></div>
+    <div id="cue-state"><span id="now"></span><span id="next"></span></div>
+    <form id="command" autocomplete="off">
+      <input id="request" maxlength="140" aria-label="Give the band a cue" placeholder="Play some jazz…">
+      <button id="talk" type="button" hidden>Talk</button>
+      <button id="send" type="submit">Cue ↗</button>
+    </form>
+    <div id="consent" hidden><p id="privacy"></p><button id="accept">Allow one request</button><button id="decline">Type instead</button></div>
+    <div class="ot-hint" role="status" id="hint">Talk or type a cue. Try “play jazz” or “mute bass for 4 bars”.</div>
+  </section>
   <div class="ot-status"><span id="message" role="status" aria-live="polite">Loading the band…</span><button id="fresh">New take ↻</button></div>
   <section class="ot-patterns">
     <div class="ot-title"><h2>Play along</h2><span id="bar">Bar 1</span></div>
     <p>Tap squares to loop your own beat. Tap a musician above to mute them.</p>
     <div id="lanes"></div>
-    <div class="ot-tools"><button id="build">Build up</button><button id="drop">Drop the beat</button><button id="undo" disabled>Undo</button><button id="reset">Reset mix</button></div>
   </section>
   <details id="behind">
     <summary>How do the five musicians make a decision?</summary>

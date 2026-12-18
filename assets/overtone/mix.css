@@ -131,3 +131,22 @@
  #overtone #sample-actions{justify-self:end;margin-left:0}
  #overtone #voice-wave{grid-column:1/-1}
 }
+.ot-live{border-top:var(--rule);margin-top:14px}
+#overtone .ot-live .ot-tools button{min-height:39px;font-size:14px}
+#overtone .ot-live .ot-tools .active{background:#211937;color:white}
+#cue-state{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;margin:10px 0 13px;font-size:13px;font-variant-numeric:tabular-nums}
+#next{font-weight:550;color:#6945ad}
+#command{display:flex;align-items:center;border:1px solid #bbb;border-radius:10px;gap:5px;padding:4px}
+#overtone #request{background:transparent;flex:1;width:0;min-width:0;padding:6px;border:0;font-size:16px}
+#overtone #command button,#overtone #consent button{height:36px;border-radius:6px;padding:0 12px;font-weight:560;font-size:14px;background:#f0edf8;color:#4f3186}
+#overtone #command #send,#overtone #accept{color:white;background:#171719}
+#hint,#consent{font-size:13px;color:var(--muted);line-height:1.45;margin-top:7px}
+#consent p{margin:8px 0}
+#consent button{margin:0 6px 4px 0}
+#overtone .ot-status{border-top:var(--rule);margin-top:12px;gap:8px}
+@media(max-width:600px){
+ #overtone .ot-live .ot-tools button{font-size:13px;padding:6px 8px}
+ #overtone .ot-live .ot-tools{gap:5px}
+ #cue-state{font-size:12px}
+ #overtone #command button{padding:0 10px}
+}
