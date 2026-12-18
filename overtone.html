@@ -9,6 +9,29 @@ description: Five neural networks play techno in your browser. Say your name, he
 <article id="overtone">
   <div class="ot-title"><h1>Overtone</h1><span>150 BPM <i>·</i> F minor</span></div>
   <p class="ot-intro">I trained five tiny neural networks to play techno together. The bassist is a frog.</p>
+  <details class="ot-help" id="help">
+    <summary><span aria-hidden="true">?</span> How to play</summary>
+    <div class="ot-guide">
+      <h2>Make a drop in 30 seconds</h2>
+      <p>Overtone is a five-piece band that runs in your browser. I trained a small neural network for each part. The frog on bass is Moss.</p>
+      <ol>
+        <li><strong>Start with Jazz.</strong> Choose 30 sec and press Play. Listen for the piano. Headphones give the cleanest recording.</li>
+        <li><strong>Add your name.</strong> Press Voice drop and allow the mic. When “Say your name now!” appears, say a short name once. The mic closes after 2.4 seconds. You can also choose a short recording from Files.</li>
+        <li><strong>Wait for the kick.</strong> Your voice repeats over a build, plays in the break, then eight bars of techno land at 150 BPM. Jazz comes back on its own. Replay jumps back to the sample. Retake replaces it.</li>
+        <li><strong>Keep your mix.</strong> Press Save WAV and wait for the file. On iPhone tap Download WAV or Share → Save to Files. Check Files → Downloads. The file starts at the beginning of the take and includes your processed voice.</li>
+      </ol>
+      <h3>Conduct the band</h3>
+      <p>Tap a musician to mute them. Tap again to bring them back. Tap squares to edit a repeating 16-step pattern. Try Build up or Drop the beat. Edits land on the next available bar. Undo reverses the last edit.</p>
+      <p>New take keeps the style and changes the music seed. Reset mix restores the opening. Both clear your voice. Use Remove to clear just the sample and its transition. For a hands-off set, choose 20 min and press Play.</p>
+      <h3>Where the sound comes from</h3>
+      <div class="ot-flow"><span>Clock + your cues</span><b>→</b><span>Five players</span><b>→</b><span>16-step patterns</span><b>→</b><span>Synth + sample</span></div>
+      <p>Each player proposes three parts for one bar. Code scores them and applies musical rules. The synth turns the chosen patterns into sound just ahead of playback. Open the inspector below the grid to see the choices.</p>
+      <p><strong>Voice drop is a sampler.</strong> It chops the sound you make. The button triggers the transition. This page doesn’t transcribe words or send audio to a server. Save before leaving the tab.</p>
+      <h3>On your phone</h3>
+      <p>Live mic access needs a secure page and browser permission. If you see Add clip, record a short name in Voice Memos, share it to Files, then choose that file. If a clip fails to open, try a WAV or MP3. Use 15 seconds or more for voice. With less time left the transition starts at the beginning. A 20-minute WAV takes about 212 MB, so try a shorter mix if memory is tight.</p>
+      <button id="close-help">Back to the band ↑</button>
+    </div>
+  </details>
   <noscript>Turn on JavaScript to play the band.</noscript>
   <div class="ot-stage">
     <canvas id="scene" aria-label="Kick, Pip, Moss, Luna and Echo playing under a pixel sunset"></canvas>
@@ -23,9 +46,16 @@ description: Five neural networks play techno in your browser. Say your name, he
     <time id="length">1:00</time>
     <button id="save" disabled><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg> <span>Save WAV</span></button>
   </div>
+  <div class="ot-file" id="file-ready" hidden>
+    <span id="file-name">Mix ready</span>
+    <a id="download" download>Download WAV ↓</a>
+    <button id="share-file" hidden>Share ↗</button>
+  </div>
   <section class="ot-voice" aria-label="Voice drop">
     <button id="voice" disabled><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="1" width="6" height="10" rx="3"/><path d="M2 8a6 6 0 0 0 12 0M8 14v3M5 17h6"/></svg><span>Voice drop</span></button>
     <div class="ot-voice-info"><strong id="voice-title" role="status">Say your name. Hear it in the drop.</strong><span id="voice-note">2.4 s on mic · Stays on this device</span></div>
+    <input type="file" hidden id="voice-file" accept="audio/*,.m4a,.mp3,.wav,.aac" aria-label="Choose a short voice recording">
+    <button id="choose-file" hidden>Use a clip</button>
     <div id="voice-wave" aria-hidden="true"></div>
     <div id="sample-actions" hidden><button id="replay">Replay</button><button id="remove">Remove</button></div>
   </section>
@@ -45,10 +75,10 @@ description: Five neural networks play techno in your browser. Say your name, he
   </section>
   <details id="behind">
     <summary>How do the five musicians make a decision?</summary>
-    <p>Each player uses its own small network to propose three patterns. A rule scores how they fit the other parts and recent bars. Sometimes the choices are identical. The arrangement decides the sections, and your edits take priority.</p>
+    <p>Each player uses its own small network to propose three patterns. A rule scores how they fit the other parts and recent bars. Sometimes the choices are identical. The arrow marks the best score. Out shows the final pattern after arrangement rules and edits. A dot means rest.</p>
     <label>Inspect <select id="inspect"><option>Drums</option><option>Hats</option><option selected>Bass</option><option>Keys</option><option>Lead</option></select></label>
     <pre id="choices"></pre>
-    <p>I trained the five networks on rhythm and melody examples generated in Python. They have 3,749 learned parameters combined. Your browser synthesizes the sound locally. Voice drop samples your mic for 2.4 seconds and chops your phrase in time. A programmed build leads into eight bars of techno. The sample stays in this tab and is included in Save WAV. Remove it or start a new take to clear it. No speech service or upload is involved.</p>
+    <p>The five networks have 3,749 learned parameters combined. I trained them on patterns generated in Python. Drums read the previous bass bar. Hats and bass read drums, keys read bass, and lead reads keys.</p>
   </details>
   <p class="ot-credit">Made by <a href="{{ '/' | relative_url }}">Abhishek Mishra</a> · <a href="{{ '/archive/' | relative_url }}?type=project">More projects →</a></p>
 </article>

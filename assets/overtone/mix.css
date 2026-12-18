@@ -96,3 +96,38 @@
  #sample-actions{order:4}
  #overtone #motion{top:6px;right:6px;font-size:10px;padding:4px 9px}
 }
+#overtone .ot-intro{margin-bottom:9px}
+.ot-help{margin:0 0 18px}
+.ot-help summary{list-style:none;display:inline-flex;gap:7px;align-items:center;cursor:pointer;font-size:14px;font-weight:550;padding:4px 0}
+.ot-help summary::-webkit-details-marker{display:none}
+.ot-help summary span{display:grid;place-items:center;border:1px solid var(--ink);border-radius:50%;width:17px;height:17px;font-size:12px;line-height:1}
+.ot-help summary:hover,#close-help,#choose-file,.ot-file a,#share-file{text-decoration:underline;text-underline-offset:3px}
+.ot-guide{max-width:660px;border-left:2px solid var(--line);padding:3px 0 3px 20px;margin:16px 0 28px;font-size:15px;line-height:1.55}
+#overtone .ot-guide h3{font-size:17px;margin:22px 0 6px;letter-spacing:-.02em}
+#overtone .ot-guide p,.ot-guide li{margin:8px 0 13px}
+.ot-guide ol{padding-left:21px}
+.ot-flow,.ot-file{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+.ot-flow{margin:12px 0}.ot-flow span{padding:5px 8px;border:var(--rule);border-radius:5px}.ot-flow b{color:var(--muted)}
+#overtone #close-help,#overtone #choose-file{font-size:13px;min-height:35px}
+.ot-file{border-top:var(--rule);padding:12px 0;gap:8px 16px}
+#file-name{color:var(--muted);margin-right:auto}
+#overtone .ot-file a,#overtone #share-file{display:inline-flex;font-size:14px;font-weight:600;align-items:center;min-height:36px}
+#overtone #voice-wave{max-width:17%}
+#sample-actions:not([hidden]){flex-shrink:0}
+@media(max-width:760px){
+ #overtone select,#overtone #seconds{font-size:16px}
+ #overtone #voice-wave{max-width:100%}
+ .ot-guide{padding-left:12px}
+ .ot-voice-info{min-width:120px}
+ #overtone #choose-file{order:3}
+ #overtone #choose-file:not([hidden])~#voice-wave{display:none}
+ #overtone #sample-actions button,#overtone #voice,#overtone #save,#overtone #play,#overtone #choose-file{min-height:42px}
+}
+/* Keep Safari's off-screen skip link out of a scrolled stage until keyboard focus. */
+.skip-link:not(:focus){clip-path:inset(50%)}
+@media(max-width:600px){
+ #overtone .ot-voice{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px}
+ #overtone #choose-file{justify-self:center;min-height:34px}
+ #overtone #sample-actions{justify-self:end;margin-left:0}
+ #overtone #voice-wave{grid-column:1/-1}
+}
