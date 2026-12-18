@@ -21,9 +21,9 @@ description: Five neural networks play techno in your browser. Say your name, he
         <li><strong>Keep your mix.</strong> Press Save WAV and wait for the file. On iPhone tap Download WAV or Share → Save to Files. Check Files → Downloads. The file starts at the beginning of the take and includes your processed voice.</li>
       </ol>
       <h3>Conduct the band</h3>
-      <p>Tap a musician to mute them. Tap again to bring them back. Tap squares to edit a repeating 16-step pattern. Build up starts a four-bar rise followed by an eight-bar drop. Drop the beat skips the rise. Watch the countdown. A cue is a change scheduled for the next bar the browser hasn’t prepared yet. At 150 BPM that usually takes up to about two seconds. The status tells you what’s actually playing. Undo reverses the last edit.</p>
+      <p>Tap a musician to mute them. Tap again to bring them back. Tap squares to edit a repeating 16-step pattern. Build up starts a four-bar rise followed by an eight-bar drop. Drop the beat plays a one-bar pickup. Count the final four beats with the band. The kick lands on DROP. A cue is a change scheduled for the next bar the browser hasn’t prepared yet. At 150 BPM that usually takes up to about two seconds. The status tells you what’s actually playing. Undo reverses the last edit.</p>
       <p>Each visit picks a new take. New take keeps the style and varies the opening. Rewind repeats your mix. Reset mix restores the current take without edits. Both clear your voice. Use Remove to clear just the sample and its transition. For a hands-off set, choose 20 min and press Play.</p>
-      <p>Type a cue and press Cue. Try “play some jazz”, “build for 4 bars”, “more bass”, “only drums for 2 bars”, “bring back the bass” or “make it darker”. Cues cover a small vocabulary of styles, instruments and effects. They cannot create arbitrary sounds. Press Play to hear edits made while stopped.</p>
+      <p>Type a cue and press Cue. Try “play some jazz”, “build for 4 bars”, “do a drop”, “more bass”, “only drums for 2 bars”, “bring back the bass” or “make it darker”. Cues cover a small vocabulary of styles, instruments and effects. They cannot create arbitrary sounds. Press Play to hear edits made while stopped.</p>
       <h3>Where the sound comes from</h3>
       <div class="ot-flow"><span>Clock + your cues</span><b>→</b><span>Five players</span><b>→</b><span>16-step patterns</span><b>→</b><span>Synth + sample</span></div>
       <p>Each player proposes three parts for one bar. Code scores them and applies musical rules. The synth turns the chosen patterns into sound just ahead of playback. Open the inspector below the grid to see the choices.</p>
@@ -37,6 +37,7 @@ description: Five neural networks play techno in your browser. Say your name, he
   <div class="ot-stage">
     <canvas id="scene" aria-label="Kick, Pip, Moss, Luna and Echo playing under a pixel sunset"></canvas>
     <button id="motion" title="Toggle movement" aria-label="Animate the band" aria-pressed="true" hidden>Pause motion</button>
+    <div id="count-in" hidden aria-hidden="true"><span>DROP IN</span><strong></strong><i></i></div>
     <div id="roster" aria-label="Mute or unmute a player"></div>
   </div>
   <div class="ot-transport">
