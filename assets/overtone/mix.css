@@ -158,3 +158,80 @@
 #count-in.land span,#count-in.land i{display:none}
 #count-in.land strong{color:#ffdc81;font-size:clamp(48px,10vw,84px)}
 #overtone #motion{z-index:1}
+
+/* The compact mixer uses the same transport, live region and sampler. */
+#overtone{scroll-margin-top:20px}
+#overtone .ot-tempo{margin-left:auto}
+#overtone #minimal{border:var(--rule);border-radius:24px;padding:0 13px;min-height:36px;white-space:nowrap}
+#overtone #minimal span{color:var(--ink);font-weight:550}
+@media(max-width:520px){#overtone .ot-tempo{display:none}}
+body.ot-minimal{background:#faf9f6}
+.ot-minimal .site-header,.ot-minimal .site-footer,.ot-minimal .ot-intro,
+.ot-minimal .ot-credit,.ot-minimal .ot-patterns p,.ot-minimal .ot-idle,
+.ot-minimal #behind p,.ot-minimal .ot-tempo{display:none}
+.ot-minimal .site-shell{width:min(760px,100% - 40px);padding:clamp(16px,3vh,36px) 0 40px}
+.ot-minimal #overtone{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 14px}
+.ot-minimal #overtone>*{grid-column:1/-1;min-width:0}
+.ot-minimal #overtone>.ot-title{grid-column:1;grid-row:1;margin-bottom:16px}
+.ot-minimal #overtone h1{font-size:30px;letter-spacing:-1.6px}
+.ot-minimal #overtone #minimal{border:0;padding:0 3px}
+.ot-minimal #overtone .ot-help{grid-column:2;grid-row:1;margin:0 0 16px}
+.ot-minimal #overtone .ot-help[open]{grid-column:1/-1;grid-row:2}
+.ot-minimal .ot-help summary{font-size:0;gap:0}
+.ot-minimal .ot-help summary span{height:34px;width:34px;border-color:#c1bfba;font-size:16px}
+.ot-minimal .ot-stage{border-radius:18px}
+.ot-minimal #scene{height:clamp(155px,29vw,245px)}
+.ot-minimal .ot-transport{margin:15px 0}
+.ot-minimal #overtone .ot-options{padding:11px 0;gap:8px}
+.ot-minimal #overtone .ot-options label{font-size:0;gap:0}
+.ot-minimal #overtone .ot-options select{font-size:15px;border:0;background:none;padding:7px 0}
+.ot-minimal #overtone #custom{font-size:13px;gap:4px}
+.ot-minimal #overtone .ot-voice{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 0}
+.ot-minimal #overtone .ot-voice-info.ot-idle{display:none}
+.ot-minimal #voice-wave:empty,.ot-minimal #voice[data-saved]~.ot-voice-info #voice-note{display:none}
+.ot-minimal #overtone .ot-voice-info{flex-basis:180px}
+.ot-minimal #overtone #voice{background:#231c35}
+.ot-minimal #overtone #voice[data-busy]{background:#ae2137}
+.ot-minimal #overtone #choose-file{margin-right:auto}
+.ot-minimal #overtone .ot-live{margin-top:0}
+.ot-minimal #overtone .ot-tools{gap:8px;margin:12px 0}
+.ot-minimal #overtone .ot-tools button{border:0;border-radius:9px;padding:9px 14px;font-weight:550}
+.ot-minimal #overtone #build{background:#e8e1f9;color:#47316c}
+.ot-minimal #overtone #drop{background:#ffcea6;color:#572809}
+.ot-minimal #overtone #drop.active,.ot-minimal #overtone #build.active{background:#211937;color:white}
+.ot-minimal #overtone #undo{margin-left:auto}
+.ot-minimal #overtone #reset{margin:0;padding-right:0}
+.ot-minimal #command{background:white;border-color:#ceccc5;padding:6px}
+.ot-minimal #overtone .ot-status{border:0;gap:8px;min-height:42px;margin:0}
+.ot-minimal #overtone #fresh{margin-left:auto}
+.ot-minimal #overtone #patterns-toggle{border-top:var(--rule);justify-content:space-between;height:46px;font-weight:550}
+#patterns-toggle:after{content:'+';font-size:20px;font-weight:400}
+#patterns-toggle[aria-expanded=true]:after{content:'−'}
+.ot-minimal #overtone .ot-patterns{padding:4px 0 16px;border:0}
+.ot-minimal #overtone .ot-patterns h2{display:none}
+.ot-minimal #overtone #behind{padding:0}
+.ot-minimal #behind summary{display:flex;justify-content:space-between;padding:11px 0;list-style:none}
+.ot-minimal #behind summary::-webkit-details-marker{display:none}
+.ot-minimal #behind summary:after{content:'+';font-size:20px;line-height:1.1;font-weight:400}
+.ot-minimal #behind[open] summary:after{content:'−'}
+@media(max-width:600px){
+ .ot-minimal .site-shell{width:calc(100% - 28px)}
+ .ot-minimal #overtone .ot-tools{gap:4px}
+ .ot-minimal #overtone .ot-tools button{font-size:13px;padding:8px}
+ .ot-minimal #overtone .ot-switch{width:auto;flex:1;gap:0}
+ .ot-minimal #overtone .ot-switch button{font-size:13px;padding:10px 7px}
+ .ot-minimal #overtone .ot-options select{font-size:16px}
+ .ot-minimal #overtone .ot-voice-info{flex-basis:145px}
+ .ot-minimal #overtone .ot-voice{gap:6px 12px}
+ .ot-minimal #overtone #sample-actions{margin-left:0}
+ .ot-minimal #overtone .ot-transport{flex-wrap:wrap}
+}
+
+.ot-minimal #overtone>.ot-voice,.ot-minimal #overtone>.ot-live,
+.ot-minimal #overtone>.ot-status,.ot-minimal #overtone>#patterns-toggle,
+.ot-minimal #overtone>.ot-patterns,.ot-minimal #overtone>#behind{order:1}
+.ot-minimal #overtone .ot-status{margin:3px 0}
+.ot-minimal #overtone #help[open] .ot-guide{margin-bottom:0}
+@media(min-width:601px){
+ .ot-minimal #overtone #pattern-grid .ot-title{margin-bottom:6px}
+}
