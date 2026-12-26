@@ -167,7 +167,7 @@
 @media(max-width:520px){#overtone .ot-tempo{display:none}}
 body.ot-minimal{background:#faf9f6}
 .ot-minimal .site-header,.ot-minimal .site-footer,.ot-minimal .ot-intro,
-.ot-minimal .ot-credit,.ot-minimal .ot-patterns p,.ot-minimal .ot-idle,
+.ot-minimal .ot-patterns p,.ot-minimal .ot-idle,
 .ot-minimal #behind p,.ot-minimal .ot-tempo{display:none}
 .ot-minimal .site-shell{width:min(760px,100% - 40px);padding:clamp(16px,3vh,36px) 0 40px}
 .ot-minimal #overtone{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 14px}
@@ -235,3 +235,11 @@ body.ot-minimal{background:#faf9f6}
 @media(min-width:601px){
  .ot-minimal #overtone #pattern-grid .ot-title{margin-bottom:6px}
 }
+
+.ot-minimal #overtone .ot-credit{order:3;font-size:12px;margin:12px 0}
+.ot-minimal #overtone .ot-tools button,.ot-minimal #overtone #talk{min-height:40px}
+.ot-minimal #overtone #pattern-grid .ot-title{justify-content:flex-end}
+.ot-minimal #overtone #patterns-toggle{font-size:15px}
+.ot-minimal #overtone #voice[data-busy]~.ot-voice-info{display:block}
+.ot-minimal #overtone .ot-tempo{display:inline-flex;gap:4px;font-size:12px}
+@media(max-width:460px){.ot-minimal #overtone .ot-tempo{display:none}}
